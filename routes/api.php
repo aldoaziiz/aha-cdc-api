@@ -3,6 +3,7 @@
 use App\Http\Controllers\API\ActivityActionTypeController;
 use App\Http\Controllers\API\ActivityController;
 use App\Http\Controllers\API\ActivityPhotoController;
+use App\Http\Controllers\API\AssessmentReportController;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\BillingController;
 use App\Http\Controllers\API\ChildController;
@@ -423,6 +424,16 @@ Route::middleware([
         '/reports/billing',
         [BillingReportController::class, 'index']
     );
+
+    Route::get('/assessment-reports/children', [AssessmentReportController::class, 'children']);
+    Route::get('/assessment-reports/assessors', [AssessmentReportController::class, 'assessors']);
+    Route::get('/assessment-reports', [AssessmentReportController::class, 'index']);
+    Route::post('/assessment-reports', [AssessmentReportController::class, 'store']);
+    Route::get('/assessment-reports/{id}/pdf', [AssessmentReportController::class, 'pdf']);
+    Route::post('/assessment-reports/{id}/publish', [AssessmentReportController::class, 'publish']);
+    Route::get('/assessment-reports/{id}', [AssessmentReportController::class, 'show']);
+    Route::put('/assessment-reports/{id}', [AssessmentReportController::class, 'update']);
+    Route::delete('/assessment-reports/{id}', [AssessmentReportController::class, 'destroy']);
 
     // ======================
     // CHILD GUARDIANS
