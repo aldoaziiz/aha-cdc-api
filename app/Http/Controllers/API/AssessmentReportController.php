@@ -42,11 +42,15 @@ class AssessmentReportController extends Controller
 
         $query = Child::query()
             ->with(['school:id,name', 'schoolClass:id,name'])
-            ->select(['id', 'name', 'birth_date', 'gender', 'school_id', 'school_class_id'])
+            ->select(['id', 'name', 'id_number', 'birth_date', 'gender', 'school_id', 'school_class_id'])
             ->orderBy('name');
 
         if ($search = trim((string) $request->query('search', ''))) {
-            $query->where('name', 'like', '%'.$search.'%');
+            $query->where(function ($childQuery) use ($search) {
+                $childQuery
+                    ->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('id_number', 'like', '%'.$search.'%');
+            });
         }
 
         return response()->json($query->paginate(min(max($request->integer('per_page', 20), 1), 50)));
